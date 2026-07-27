@@ -20,6 +20,18 @@ app.use(corsMiddleware);
 app.use(globalRateLimiter);
 app.use(express.json({ limit: env.jsonBodyLimit, strict: true }));
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    service: "portfolio-mail-api",
+    message: "Portfolio Mail API is running.",
+    endpoints: {
+      health: "/health",
+      contact: ["/send-email", "/api/contact"],
+    },
+  });
+});
+
 app.get("/health", (req, res) => {
   res.status(200).json({
     success: true,
